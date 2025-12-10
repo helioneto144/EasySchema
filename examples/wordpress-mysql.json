@@ -1,0 +1,41 @@
+{
+  "services": [
+    {
+      "type": "app",
+      "data": {
+        "projectName": "blog",
+        "serviceName": "wordpress",
+        "source": {
+          "type": "image",
+          "image": "wordpress:latest"
+        },
+        "env": "WORDPRESS_DB_HOST=blog_mysql\nWORDPRESS_DB_USER=wordpress\nWORDPRESS_DB_PASSWORD=wp_db_password_here\nWORDPRESS_DB_NAME=wordpress",
+        "deploy": {
+          "replicas": 1,
+          "command": null,
+          "zeroDowntime": true
+        },
+        "domains": [
+          {
+            "host": "$(EASYPANEL_DOMAIN)",
+            "https": true,
+            "port": 80,
+            "path": "/",
+            "wildcard": false,
+            "internalProtocol": "http"
+          }
+        ]
+      }
+    },
+    {
+      "type": "mysql",
+      "data": {
+        "projectName": "blog",
+        "serviceName": "mysql",
+        "image": "mysql:8",
+        "password": "wp_db_password_here",
+        "rootPassword": "root_password_here"
+      }
+    }
+  ]
+}

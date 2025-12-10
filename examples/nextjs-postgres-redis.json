@@ -1,0 +1,49 @@
+{
+  "services": [
+    {
+      "type": "app",
+      "data": {
+        "projectName": "myapp",
+        "serviceName": "web",
+        "source": {
+          "type": "image",
+          "image": "myuser/myapp:latest"
+        },
+        "env": "DATABASE_URL=postgresql://postgres:db_password_here@myapp_postgres:5432/myapp?schema=public\nREDIS_URL=redis://:redis_password_here@myapp_redis:6379\nNEXTAUTH_URL=https://$(PRIMARY_DOMAIN)\nNEXTAUTH_SECRET=your_nextauth_secret_here\nNODE_ENV=production",
+        "deploy": {
+          "replicas": 1,
+          "command": null,
+          "zeroDowntime": true
+        },
+        "domains": [
+          {
+            "host": "$(EASYPANEL_DOMAIN)",
+            "https": true,
+            "port": 3000,
+            "path": "/",
+            "wildcard": false,
+            "internalProtocol": "http"
+          }
+        ]
+      }
+    },
+    {
+      "type": "postgres",
+      "data": {
+        "projectName": "myapp",
+        "serviceName": "postgres",
+        "image": "postgres:16",
+        "password": "db_password_here"
+      }
+    },
+    {
+      "type": "redis",
+      "data": {
+        "projectName": "myapp",
+        "serviceName": "redis",
+        "image": "redis:7",
+        "password": "redis_password_here"
+      }
+    }
+  ]
+}

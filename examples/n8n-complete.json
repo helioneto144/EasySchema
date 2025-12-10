@@ -1,0 +1,67 @@
+{
+  "services": [
+    {
+      "type": "app",
+      "data": {
+        "projectName": "n8n",
+        "serviceName": "editor",
+        "source": {
+          "type": "image",
+          "image": "n8nio/n8n:latest"
+        },
+        "env": "DB_TYPE=postgresdb\nDB_POSTGRESDB_HOST=n8n_postgres\nDB_POSTGRESDB_PORT=5432\nDB_POSTGRESDB_DATABASE=n8n\nDB_POSTGRESDB_USER=postgres\nDB_POSTGRESDB_PASSWORD=n8n_db_password_here\nN8N_ENCRYPTION_KEY=your_encryption_key_here\nN8N_HOST=https://$(PRIMARY_DOMAIN)\nN8N_PROTOCOL=https\nNODE_ENV=production\nEXECUTIONS_MODE=queue\nQUEUE_BULL_REDIS_HOST=n8n_redis\nQUEUE_BULL_REDIS_PASSWORD=redis_password_here\nQUEUE_BULL_REDIS_PORT=6379\nGENERIC_TIMEZONE=America/Sao_Paulo",
+        "deploy": {
+          "replicas": 1,
+          "command": "n8n start",
+          "zeroDowntime": true
+        },
+        "domains": [
+          {
+            "host": "$(EASYPANEL_DOMAIN)",
+            "https": true,
+            "port": 5678,
+            "path": "/",
+            "wildcard": false,
+            "internalProtocol": "http"
+          }
+        ]
+      }
+    },
+    {
+      "type": "app",
+      "data": {
+        "projectName": "n8n",
+        "serviceName": "worker",
+        "source": {
+          "type": "image",
+          "image": "n8nio/n8n:latest"
+        },
+        "env": "DB_TYPE=postgresdb\nDB_POSTGRESDB_HOST=n8n_postgres\nDB_POSTGRESDB_PORT=5432\nDB_POSTGRESDB_DATABASE=n8n\nDB_POSTGRESDB_USER=postgres\nDB_POSTGRESDB_PASSWORD=n8n_db_password_here\nN8N_ENCRYPTION_KEY=your_encryption_key_here\nEXECUTIONS_MODE=queue\nQUEUE_BULL_REDIS_HOST=n8n_redis\nQUEUE_BULL_REDIS_PASSWORD=redis_password_here\nQUEUE_BULL_REDIS_PORT=6379\nGENERIC_TIMEZONE=America/Sao_Paulo",
+        "deploy": {
+          "replicas": 1,
+          "command": "n8n worker --concurrency=10",
+          "zeroDowntime": true
+        },
+        "domains": []
+      }
+    },
+    {
+      "type": "postgres",
+      "data": {
+        "projectName": "n8n",
+        "serviceName": "postgres",
+        "image": "postgres:16",
+        "password": "n8n_db_password_here"
+      }
+    },
+    {
+      "type": "redis",
+      "data": {
+        "projectName": "n8n",
+        "serviceName": "redis",
+        "image": "redis:7",
+        "password": "redis_password_here"
+      }
+    }
+  ]
+}
